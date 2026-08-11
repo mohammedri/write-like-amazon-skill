@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--
+  RE-AUTHOR TEMPLATE — Write Like an Amazonian
+  How to fill this template (agent instructions; delete these comments in output):
+  1. Replace every {{PLACEHOLDER}}.
+  2. The rewritten document goes in <article class="doc"> as HTML.
+  3. NEVER invent numbers. Where the original lacked data, insert:
+       <span class="ph">[X% — add measured value]</span>
+     For non-numeric gaps use the same bracket form: [owner — name the person],
+     [approver — name the decision-maker], [fallback — state the plan].
+     List every UNIQUE placeholder once in the "Data you need to fill in"
+     section; if a placeholder appears in multiple places, one entry naming
+     all its locations.
+  4. The full markdown source of the rewrite goes VERBATIM inside
+     <script type="text/plain" id="md-source"> ... </script>.
+     It must contain the same [bracketed placeholders]. Escape any literal
+     "</script" sequence (there should be none in normal markdown).
+  5. The markdown and the rendered HTML must say the same thing — write the
+     markdown first, then render it into the article.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon Rewrite — {{DOC_TITLE}}</title>
+<style>
+/* Tufte-css subset (edwardtufte/tufte-css), condensed */
+html { font-size: 15px; }
+body {
+  background: #fffff8; color: #111;
+  font-family: et-book, Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  margin: 0; padding: 0 0 6rem;
+}
+.page { max-width: 960px; margin: 0 auto; padding: 3rem 2rem 0; }
+article.doc, .notes { max-width: 620px; }
+h1 { font-weight: 400; font-size: 2.4rem; margin: 0 0 .4rem; }
+h2 { font-weight: 400; font-style: italic; font-size: 1.7rem; margin: 2.1rem 0 1rem; }
+h3 { font-weight: 400; font-style: italic; font-size: 1.3rem; margin: 1.8rem 0 .8rem; }
+p, li { font-size: 1.06rem; line-height: 1.65; }
+.subtitle { font-style: italic; color: #666; font-size: 1.15rem; margin: 0 0 .8rem; }
+.meta { font-size: .85rem; color: #888; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd;
+  padding: .45rem 0; margin: 0 0 2.5rem; display: flex; align-items: center; gap: 1rem; }
+.meta .spacer { flex: 1; }
+/* Data placeholders the author must fill */
+.ph {
+  background: #eef4ff; border: 1px dashed #4a72c4; border-radius: 4px;
+  padding: 0 .3em; color: #29457e; font-style: italic;
+}
+/* Copy button */
+#copy-md {
+  font-family: Gill Sans, "Gill Sans MT", Calibri, sans-serif;
+  font-size: .8rem; letter-spacing: .04em;
+  background: #111; color: #fffff8; border: none; border-radius: 5px;
+  padding: .45rem .9rem; cursor: pointer;
+}
+#copy-md:hover { background: #a00000; }
+#copy-md.done { background: #0b6b3a; }
+.notes { margin-top: 4rem; border-top: 3px double #999; padding-top: 1.6rem; }
+.notes ul li { margin-bottom: .4rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>{{DOC_TITLE}}</h1>
+  <p class="subtitle">Re-authored per Amazon writing principles</p>
+  <p class="meta">
+    <span>Re-author mode · source: {{SOURCE_FILE}} · {{DATE}}</span>
+    <span class="spacer"></span>
+    <button id="copy-md" type="button">Copy as Markdown</button>
+  </p>
+
+  <article class="doc">
+    {{REWRITTEN_DOCUMENT_HTML}}
+  </article>
+
+  <section class="notes">
+    <h2>Data you need to fill in</h2>
+    <p>The rewrite does not invent facts. Replace each placeholder below with a measured value, a named owner, or a committed plan before circulating.</p>
+    <ul>
+      {{PLACEHOLDER_CHECKLIST_AS_LI e.g. <li><span class="ph">[X% cart abandonment — add measured value]</span> — Problem, ¶1</li>}}
+    </ul>
+    <h2>What changed and why</h2>
+    {{CHANGE_NOTES — short paragraphs keyed to rule IDs, e.g. removed 14 weasel words (WW), split 6 sentences over 30 words (S30)…}}
+  </section>
+</div>
+
+<script type="text/plain" id="md-source">
+{{FULL_MARKDOWN_SOURCE}}
+</script>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy-md');
+  btn.addEventListener('click', function () {
+    var md = document.getElementById('md-source').textContent.trim() + '\n';
+    function done() {
+      btn.textContent = 'Copied ✓'; btn.classList.add('done');
+      setTimeout(function () { btn.textContent = 'Copy as Markdown'; btn.classList.remove('done'); }, 2000);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(md).then(done);
+    } else {
+      // file:// fallback
+      var ta = document.createElement('textarea');
+      ta.value = md; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } finally { document.body.removeChild(ta); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon Rewrite — PRD: Project Falcon — Checkout Rebuild</title>
+<style>
+/* Tufte-css subset (edwardtufte/tufte-css), condensed */
+html { font-size: 15px; }
+body {
+  background: #fffff8; color: #111;
+  font-family: et-book, Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  margin: 0; padding: 0 0 6rem;
+}
+.page { max-width: 960px; margin: 0 auto; padding: 3rem 2rem 0; }
+article.doc, .notes { max-width: 620px; }
+h1 { font-weight: 400; font-size: 2.4rem; margin: 0 0 .4rem; }
+h2 { font-weight: 400; font-style: italic; font-size: 1.7rem; margin: 2.1rem 0 1rem; }
+h3 { font-weight: 400; font-style: italic; font-size: 1.3rem; margin: 1.8rem 0 .8rem; }
+p, li { font-size: 1.06rem; line-height: 1.65; }
+.subtitle { font-style: italic; color: #666; font-size: 1.15rem; margin: 0 0 .8rem; }
+.meta { font-size: .85rem; color: #888; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd;
+  padding: .45rem 0; margin: 0 0 2.5rem; display: flex; align-items: center; gap: 1rem; }
+.meta .spacer { flex: 1; }
+/* Data placeholders the author must fill */
+.ph {
+  background: #eef4ff; border: 1px dashed #4a72c4; border-radius: 4px;
+  padding: 0 .3em; color: #29457e; font-style: italic; white-space: nowrap;
+}
+/* Copy button */
+#copy-md {
+  font-family: Gill Sans, "Gill Sans MT", Calibri, sans-serif;
+  font-size: .8rem; letter-spacing: .04em;
+  background: #111; color: #fffff8; border: none; border-radius: 5px;
+  padding: .45rem .9rem; cursor: pointer;
+}
+#copy-md:hover { background: #a00000; }
+#copy-md.done { background: #0b6b3a; }
+.notes { margin-top: 4rem; border-top: 3px double #999; padding-top: 1.6rem; }
+.notes ul li { margin-bottom: .4rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>PRD: Project Falcon — Checkout Rebuild</h1>
+  <p class="subtitle">Re-authored per Amazon writing principles</p>
+  <p class="meta">
+    <span>Re-author mode · source: sloppy-prd.md · 2026-08-10</span>
+    <span class="spacer"></span>
+    <button id="copy-md" type="button">Copy as Markdown</button>
+  </p>
+
+  <article class="doc">
+    <h2>Recommendation</h2>
+    <p>We ask <span class="ph">[approver — name the decision-maker]</span> to approve Project Falcon, a rebuild of our checkout flow. We target shipping the core flow by <span class="ph">[date — add committed ship date]</span>.</p>
+
+    <h2>Problem</h2>
+    <p>Customers abandon carts during checkout. <span class="ph">[X% — add measured share]</span> of checkout sessions end without a purchase, up from <span class="ph">[Y% — add baseline]</span> in <span class="ph">[period — add comparison period]</span>. Completing checkout currently takes <span class="ph">[X s — add measured p90 completion time]</span>.</p>
+    <p>Net Promoter Score (NPS) fell <span class="ph">[X points — add measured NPS change]</span> over <span class="ph">[period — add measurement period]</span>. Customer Satisfaction (CSAT) scores from the Voice of the Customer (VOC) program fell <span class="ph">[X points — add measured CSAT change]</span> over the same period.</p>
+
+    <h2>Solution</h2>
+    <p>We will rebuild checkout on a microservices architecture. We will re-platform the frontend on our new domain-specific language (DSL). The new checkout will integrate with the order management system (OMS), the warehouse management system (WMS), and the payment service provider (PSP).</p>
+    <p>The rebuild targets a checkout completion time of <span class="ph">[X s — add target completion time]</span> and sustained load of <span class="ph">[N orders/min — add capacity target]</span>.</p>
+
+    <h2>Impact</h2>
+    <p>We project sales will increase <span class="ph">[X% — add projected value and basis]</span> in Q4 versus Q4 last year, aided by holiday promotions. We project engagement will increase <span class="ph">[X% — name the metric and add projected value]</span>.</p>
+
+    <h2>Timeline</h2>
+    <p>We target shipping the core checkout flow by <span class="ph">[date — add committed ship date]</span>. Falcon depends on deliverables from the platform team's roadmap: <span class="ph">[list each dependency with its owner and committed date]</span>. If any dependency slips past <span class="ph">[date — add cutoff date]</span>, we will <span class="ph">[fallback — state the fallback plan]</span>.</p>
+
+    <h2>Open Questions</h2>
+    <p><strong>Will this work for international customers?</strong> I don't know. <span class="ph">[owner — name an owner]</span> will confirm by <span class="ph">[date — add follow-up date]</span>.</p>
+    <p><strong>How much will it cost?</strong> <span class="ph">[$X — add estimated cost]</span> versus the current run rate of <span class="ph">[$Y — add current run rate]</span>.</p>
+  </article>
+
+  <section class="notes">
+    <h2>Data you need to fill in</h2>
+    <p>The rewrite does not invent numbers. Replace each placeholder below with a measured value before circulating.</p>
+    <ul>
+      <li><span class="ph">[approver — name the decision-maker]</span> — Recommendation, ¶1</li>
+      <li><span class="ph">[date — add committed ship date]</span> — Recommendation, ¶1 and Timeline, ¶1</li>
+      <li><span class="ph">[X% — add measured share]</span> — Problem, ¶1</li>
+      <li><span class="ph">[Y% — add baseline]</span> — Problem, ¶1</li>
+      <li><span class="ph">[period — add comparison period]</span> — Problem, ¶1</li>
+      <li><span class="ph">[X s — add measured p90 completion time]</span> — Problem, ¶1</li>
+      <li><span class="ph">[X points — add measured NPS change]</span> — Problem, ¶2</li>
+      <li><span class="ph">[period — add measurement period]</span> — Problem, ¶2</li>
+      <li><span class="ph">[X points — add measured CSAT change]</span> — Problem, ¶2</li>
+      <li><span class="ph">[X s — add target completion time]</span> — Solution, ¶2</li>
+      <li><span class="ph">[N orders/min — add capacity target]</span> — Solution, ¶2</li>
+      <li><span class="ph">[X% — add projected value and basis]</span> — Impact, ¶1</li>
+      <li><span class="ph">[X% — name the metric and add projected value]</span> — Impact, ¶1</li>
+      <li><span class="ph">[list each dependency with its owner and committed date]</span> — Timeline, ¶1</li>
+      <li><span class="ph">[date — add cutoff date]</span> — Timeline, ¶1</li>
+      <li><span class="ph">[fallback — state the fallback plan]</span> — Timeline, ¶1</li>
+      <li><span class="ph">[owner — name an owner]</span> — Open Questions, ¶1</li>
+      <li><span class="ph">[date — add follow-up date]</span> — Open Questions, ¶1</li>
+      <li><span class="ph">[$X — add estimated cost]</span> — Open Questions, ¶2</li>
+      <li><span class="ph">[$Y — add current run rate]</span> — Open Questions, ¶2</li>
+    </ul>
+    <h2>What changed and why</h2>
+    <p><strong>BLUF.</strong> The original never stated an ask; the Overview was a 68-word mission statement. The rewrite opens with a Recommendation naming the approver (placeholder) and the target ship date, so the reader knows what they are deciding by the end of the first paragraph.</p>
+    <p><strong>S30 / CLEAR.</strong> Split the 3 sentences of 30+ words (68, 31, and 65 words — Overview, Problem, Timeline) into short, active, one-idea sentences. Replaced "due to the fact that" and "totally lacked the ability to" style filler. No sentence in the rewrite reaches 30 words.</p>
+    <p><strong>WW / ADJ / DATA.</strong> Removed 27 weasel, hedge, and evaluative spans ("nearly all", "arguably the worst", "significantly", "obviously", "truly transformative", "best-in-class", "cutting-edge", "seamlessly", "we believe", "the team feels", "probably", "hopefully", "may or may not", and similar). Each removed hedge that was standing in for a fact became a bracketed placeholder — 20 unique placeholders, because the original contained zero measured numbers. The original's only temporal anchors (Q4, end of quarter) are preserved; no number in the rewrite was invented.</p>
+    <p><strong>JARG.</strong> Expanded 7 acronyms at first use: NPS, CSAT, VOC, DSL, OMS, WMS, PSP. Replaced "FE" with "frontend" and "UX" with plain description; dropped the unexpanded "QBR" reference along with its clause (see SW).</p>
+    <p><strong>SW.</strong> Deleted content that did not affect the reader's decision: the clause about leadership concern "when synthesized with the QBR data", "users will love it", "a game-changer for the business", and the Overview's self-congratulation. Their factual residue (declining NPS/CSAT, projected engagement uplift) survives as measurable claims with placeholders.</p>
+    <p><strong>4A.</strong> Both Open Questions now get one of the four Amazon answers. "We think it mostly should" became "I don't know" with an owner and follow-up date; "probably not too much" became a number placeholder against the current run rate.</p>
+    <p><strong>CUST / NARR.</strong> The Problem section now leads with customer behavior (cart abandonment) before internal metrics. The two argument-bearing Open Questions bullets became narrative Q&amp;A prose; no argument remains in bullet form.</p>
+  </section>
+</div>
+
+<script type="text/plain" id="md-source">
+# PRD: Project Falcon — Checkout Rebuild
+
+## Recommendation
+
+We ask [approver — name the decision-maker] to approve Project Falcon, a rebuild of our checkout flow. We target shipping the core flow by [date — add committed ship date].
+
+## Problem
+
+Customers abandon carts during checkout. [X% — add measured share] of checkout sessions end without a purchase, up from [Y% — add baseline] in [period — add comparison period]. Completing checkout currently takes [X s — add measured p90 completion time].
+
+Net Promoter Score (NPS) fell [X points — add measured NPS change] over [period — add measurement period]. Customer Satisfaction (CSAT) scores from the Voice of the Customer (VOC) program fell [X points — add measured CSAT change] over the same period.
+
+## Solution
+
+We will rebuild checkout on a microservices architecture. We will re-platform the frontend on our new domain-specific language (DSL). The new checkout will integrate with the order management system (OMS), the warehouse management system (WMS), and the payment service provider (PSP).
+
+The rebuild targets a checkout completion time of [X s — add target completion time] and sustained load of [N orders/min — add capacity target].
+
+## Impact
+
+We project sales will increase [X% — add projected value and basis] in Q4 versus Q4 last year, aided by holiday promotions. We project engagement will increase [X% — name the metric and add projected value].
+
+## Timeline
+
+We target shipping the core checkout flow by [date — add committed ship date]. Falcon depends on deliverables from the platform team's roadmap: [list each dependency with its owner and committed date]. If any dependency slips past [date — add cutoff date], we will [fallback — state the fallback plan].
+
+## Open Questions
+
+**Will this work for international customers?** I don't know. [owner — name an owner] will confirm by [date — add follow-up date].
+
+**How much will it cost?** [$X — add estimated cost] versus the current run rate of [$Y — add current run rate].
+</script>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy-md');
+  btn.addEventListener('click', function () {
+    var md = document.getElementById('md-source').textContent.trim() + '\n';
+    function done() {
+      btn.textContent = 'Copied ✓'; btn.classList.add('done');
+      setTimeout(function () { btn.textContent = 'Copy as Markdown'; btn.classList.remove('done'); }, 2000);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(md).then(done);
+    } else {
+      // file:// fallback
+      var ta = document.createElement('textarea');
+      ta.value = md; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } finally { document.body.removeChild(ta); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon Review — PRD: Project Falcon — Next-Gen Checkout Experience</title>
+<style>
+/* Tufte-css subset (edwardtufte/tufte-css), condensed + comment rail */
+html { font-size: 15px; }
+body {
+  background: #fffff8; color: #111;
+  font-family: et-book, Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  margin: 0; padding: 0 0 6rem;
+  counter-reset: comment;
+}
+.page { max-width: 1360px; margin: 0 auto; padding: 3rem 2rem 0; position: relative; }
+.doc-wrap { display: flex; gap: 3rem; align-items: flex-start; }
+article.doc { width: 55%; min-width: 0; }
+#rail { width: 345px; flex-shrink: 0; position: relative; }
+h1 { font-weight: 400; font-size: 2.4rem; margin: 0 0 .4rem; font-style: normal; }
+h2 { font-weight: 400; font-style: italic; font-size: 1.7rem; margin: 2.1rem 0 1rem; }
+h3 { font-weight: 400; font-style: italic; font-size: 1.3rem; margin: 1.8rem 0 .8rem; }
+p, li { font-size: 1.06rem; line-height: 1.65; }
+.subtitle { font-style: italic; color: #666; font-size: 1.15rem; margin: 0 0 .8rem; }
+.meta { font-size: .85rem; color: #888; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd;
+  padding: .45rem 0; margin: 0 0 2.5rem; }
+/* Highlighted violations — Google-Docs yellow */
+mark.v {
+  background: #fce8a4; padding: .05em 0; cursor: pointer;
+  border-bottom: 2px solid #e2b93c; transition: background .15s;
+}
+mark.v.active, mark.v:hover { background: #fbc934; }
+/* Comment cards */
+.card {
+  background: #fff; border: 1px solid #dadce0; border-radius: 8px;
+  padding: .7rem .85rem .6rem; margin: 0 0 .6rem; font-size: .84rem; line-height: 1.45;
+  box-shadow: 0 1px 3px rgba(60,64,67,.12); cursor: pointer; transition: box-shadow .15s;
+  position: relative;
+}
+.card.active, .card:hover { box-shadow: 0 2px 8px rgba(60,64,67,.3); border-color: #fbc934; }
+.card::before {
+  counter-increment: comment; content: counter(comment);
+  position: absolute; top: .55rem; right: .7rem;
+  font-size: .7rem; color: #999; font-variant-numeric: tabular-nums;
+}
+.tag {
+  display: inline-block; background: #a00000; color: #fffff8;
+  font-family: Gill Sans, "Gill Sans MT", Calibri, sans-serif;
+  font-size: .68rem; letter-spacing: .06em; padding: .1rem .45rem;
+  border-radius: 3px; margin-right: .45rem; vertical-align: middle;
+}
+.tagname {
+  font-family: Gill Sans, "Gill Sans MT", Calibri, sans-serif;
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #777;
+}
+.card .why { margin: .45rem 0 .3rem; }
+.card .fix { margin: 0; color: #333; }
+.card .fix strong { color: #0b6b3a; font-weight: 600; }
+/* Reviewer summary */
+.summary { max-width: 55%; margin-top: 4rem; border-top: 3px double #999; padding-top: 1.6rem; }
+.summary h2 { margin-top: 0; }
+table.counts { border-collapse: collapse; margin: 1.2rem 0; font-size: .95rem; }
+table.counts th, table.counts td { text-align: left; padding: .35rem 1.4rem .35rem 0; border-bottom: 1px solid #ddd; }
+table.counts th { font-style: italic; font-weight: 400; }
+table.counts td.n { font-variant-numeric: tabular-nums; text-align: right; padding-right: 0; }
+ol.fixes li { margin-bottom: .6rem; }
+/* Narrow screens: rail becomes in-flow list */
+@media (max-width: 1080px) {
+  .doc-wrap { display: block; }
+  article.doc, .summary { width: auto; max-width: 620px; }
+  #rail { width: auto; max-width: 620px; margin-top: 2.5rem; }
+  #rail .card { position: static !important; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>PRD: Project Falcon — Next-Gen Checkout Experience</h1>
+  <p class="subtitle">Reviewed against Amazon writing principles · 35 comments</p>
+  <p class="meta">Detection &amp; Template mode · source: /Users/mridwan/mini-projects/write-like-amazon-skill/test-fixtures/sloppy-prd.md · reviewed 2026-08-10</p>
+
+  <div class="doc-wrap">
+    <article class="doc">
+      <h2>Overview</h2>
+      <p><mark class="v" id="v1" data-c="c1">Due to the fact that</mark> our current checkout flow has <mark class="v" id="v2" data-c="c2">totally lacked the ability to</mark> keep up with modern customer expectations, <mark class="v" id="v3" data-c="c3">we are proposing Project Falcon</mark>, a <mark class="v" id="v4" data-c="c4">truly transformative</mark> initiative that will <mark class="v" id="v5" data-c="c5">dramatically improve</mark> the purchasing journey and <mark class="v" id="v6" data-c="c6">should result in significant benefits across the board</mark> for the entire organization as well as <mark class="v" id="v7" data-c="c7">our valued customers who have been asking for something better for quite some time now</mark>.</p>
+
+      <h2>Problem</h2>
+      <p><mark class="v" id="v8" data-c="c8">Nearly all customers</mark> are experiencing friction during checkout. The current system is <mark class="v" id="v9" data-c="c9">extremely slow</mark> and the UX is <mark class="v" id="v10" data-c="c10">arguably the worst</mark> part of our funnel. <mark class="v" id="v11" data-c="c11">Cart abandonment has increased significantly over the last few quarters</mark>, <mark class="v" id="v12" data-c="c12">which is obviously a huge problem</mark>. Our <mark class="v" id="v13" data-c="c13">NPS has taken a hit</mark> and the <mark class="v" id="v14" data-c="c14">CSAT numbers from the VOC program</mark> are <mark class="v" id="v15" data-c="c15">trending in a direction</mark> that <mark class="v" id="v16" data-c="c16">might bring concern</mark> <mark class="v" id="v17" data-c="c17">to leadership when synthesized with the QBR data</mark>.</p>
+
+      <h2>Solution</h2>
+      <p>We will leverage a <mark class="v" id="v18" data-c="c18">best-in-class, cutting-edge</mark> microservices architecture with a re-platformed <mark class="v" id="v19" data-c="c19">FE built on our new DSL and integrated with the OMS, WMS, and PSP layers</mark>. This <mark class="v" id="v20" data-c="c20">synergistic approach</mark> <mark class="v" id="v21" data-c="c21">would help the solution scale seamlessly</mark> and make the application <mark class="v" id="v22" data-c="c22">much faster</mark>. The new experience will be <mark class="v" id="v23" data-c="c23">significantly better</mark> and <mark class="v" id="v24" data-c="c24">users will love it</mark>.</p>
+
+      <h2>Impact</h2>
+      <p><mark class="v" id="v25" data-c="c25">This will make the endeavor extremely successful.</mark> Sales <mark class="v" id="v26" data-c="c26">should increase substantially</mark> <mark class="v" id="v27" data-c="c27">in Q4 due to use of holiday promotions</mark>, and the improvements <mark class="v" id="v28" data-c="c28">will likely drive meaningful engagement uplift</mark>. <mark class="v" id="v29" data-c="c29">We believe this could potentially be a game-changer</mark> for the business.</p>
+
+      <h2>Timeline</h2>
+      <p><mark class="v" id="v30" data-c="c30">The team feels that we can probably ship most of the core functionality relatively soon, hopefully by end of quarter</mark>, <mark class="v" id="v31" data-c="c31">assuming things go well and there aren't too many unforeseen blockers</mark>, <mark class="v" id="v32" data-c="c32">though it is worth noting that</mark> some of the dependencies we have on the platform team's roadmap <mark class="v" id="v33" data-c="c33">may or may not materialize in time for us to hit the date we are tentatively targeting</mark>.</p>
+
+      <h2>Open Questions</h2>
+      <ul>
+        <li>Will this work for international customers? <mark class="v" id="v34" data-c="c34">We think it mostly should.</mark></li>
+        <li>How much will it cost? <mark class="v" id="v35" data-c="c35">Probably not too much more than the current run rate.</mark></li>
+      </ul>
+    </article>
+    <div id="rail">
+      <aside class="card" id="c1" data-ref="v1">
+        <span class="tag">S30</span><span class="tagname">Sentence length</span>
+        <p class="why">Wordy filler phrase — five words doing the work of one.</p>
+        <p class="fix"><strong>Fix:</strong> "Because" (the whiteboard's own example).</p>
+      </aside>
+      <aside class="card" id="c2" data-ref="v2">
+        <span class="tag">S30</span><span class="tagname">Sentence length</span>
+        <p class="why">Wordy filler — "totally lacked the ability to" is the rulebook's canonical compression example.</p>
+        <p class="fix"><strong>Fix:</strong> "could not keep up with".</p>
+      </aside>
+      <aside class="card" id="c3" data-ref="v3">
+        <span class="tag">BLUF</span><span class="tagname">Conclusion first</span>
+        <p class="why">The proposal is named but the ask never lands — here or anywhere in the doc. The reader finishes without knowing what decision is requested, from whom, or by when. There is nothing to say yes or no to.</p>
+        <p class="fix"><strong>Fix:</strong> Open with the ask: "We request approval for [N engineers, $X budget] to rebuild checkout, decision needed by [date]."</p>
+      </aside>
+      <aside class="card" id="c4" data-ref="v4">
+        <span class="tag">ADJ</span><span class="tagname">Adjectives → data</span>
+        <p class="why">"Truly transformative" is an evaluative claim with no data behind it; "truly" is on the rulebook's flag list.</p>
+        <p class="fix"><strong>Fix:</strong> Delete, or state the measured target the initiative commits to.</p>
+      </aside>
+      <aside class="card" id="c5" data-ref="v5">
+        <span class="tag">ADJ</span><span class="tagname">Adjectives → data</span>
+        <p class="why">"Dramatically" qualifies without quantifying — a flagged adverb.</p>
+        <p class="fix"><strong>Fix:</strong> "reduce checkout completion time from [X]s to [Y]s".</p>
+      </aside>
+      <aside class="card" id="c6" data-ref="v6">
+        <span class="tag">WW</span><span class="tagname">Weasel words</span>
+        <p class="why">"Should result in benefits" is a listed known offender; "significant" and "across the board" dodge both a number and a commitment.</p>
+        <p class="fix"><strong>Fix:</strong> Name the one or two metrics that will move and by how much.</p>
+      </aside>
+      <aside class="card" id="c7" data-ref="v7">
+        <span class="tag">S30</span><span class="tagname">Sentence length</span>
+        <p class="why">The full opening sentence is 68 words (counted) — more than double the 30-word limit. It stacks the problem, the proposal, and the benefits into one breath; this trailing clause also adds nothing the reader can act on.</p>
+        <p class="fix"><strong>Fix:</strong> Split into three sentences: problem, proposal, ask. Cut the trailing clause.</p>
+      </aside>
+      <aside class="card" id="c8" data-ref="v8">
+        <span class="tag">WW</span><span class="tagname">Weasel words</span>
+        <p class="why">"Nearly all customers" is the rulebook's textbook weasel quantifier — it creates the impression of a measurement without one.</p>
+        <p class="fix"><strong>Fix:</strong> "[X]% of checkout sessions" (e.g. the rulebook's "87% of Prime members" pattern).</p>
+      </aside>
+      <aside class="card" id="c9" data-ref="v9">
+        <span class="tag">ADJ</span><span class="tagname">Adjectives → data</span>
+        <p class="why">"Extremely slow" — flagged evaluative adverb + adjective, no measurement.</p>
+        <p class="fix"><strong>Fix:</strong> "p90 checkout page load is [X]s vs [Y]s target".</p>
+      </aside>
+      <aside class="card" id="c10" data-ref="v10">
+        <span class="tag">WW</span><span class="tagname">Weasel words</span>
+        <p class="why">"Arguably the worst" hedges the claim into unfalsifiability — same family as the listed offender "arguably the best".</p>
+        <p class="fix"><strong>Fix:</strong> Show the funnel: "checkout drop-off is [X]%, the largest single-step loss in the funnel."</p>
+      </aside>
+      <aside class="card" id="c11" data-ref="v11">
+        <span class="tag">DATA</span><span class="tagname">Numbers with baselines</span>
+        <p class="why">Trend claim with no number, no baseline, and a vague period ("last few quarters"). This is the doc's central evidence and it is unquantified.</p>
+        <p class="fix"><strong>Fix:</strong> "Cart abandonment rose from [X]% in Q3 2025 to [Y]% in Q2 2026."</p>
+      </aside>
+      <aside class="card" id="c12" data-ref="v12">
+        <span class="tag">SW</span><span class="tagname">So-what test</span>
+        <p class="why">Throat-clearing. If abandonment is quantified, the reader knows it is a problem; "obviously a huge problem" changes no decision and can be deleted without loss.</p>
+        <p class="fix"><strong>Fix:</strong> Delete the clause.</p>
+      </aside>
+      <aside class="card" id="c13" data-ref="v13">
+        <span class="tag">DATA</span><span class="tagname">Numbers with baselines</span>
+        <p class="why">"Taken a hit" is a trend claim with no number and no baseline.</p>
+        <p class="fix"><strong>Fix:</strong> "NPS fell from [A] to [B] between [period] and [period]."</p>
+      </aside>
+      <aside class="card" id="c14" data-ref="v14">
+        <span class="tag">JARG</span><span class="tagname">Unexplained jargon</span>
+        <p class="why">Unexpanded acronyms at first use in this section: UX, NPS, CSAT, VOC, QBR (and PRD in the title). Each excludes non-expert readers.</p>
+        <p class="fix"><strong>Fix:</strong> Expand each at first use, e.g. "customer satisfaction (CSAT) scores from the Voice of the Customer (VOC) program".</p>
+      </aside>
+      <aside class="card" id="c15" data-ref="v15">
+        <span class="tag">DATA</span><span class="tagname">Numbers with baselines</span>
+        <p class="why">"Trending in a direction" states literally nothing — no direction, no magnitude, no period.</p>
+        <p class="fix"><strong>Fix:</strong> "CSAT fell [X] points quarter over quarter since [date]."</p>
+      </aside>
+      <aside class="card" id="c16" data-ref="v16">
+        <span class="tag">WW</span><span class="tagname">Weasel words</span>
+        <p class="why">"Might bring concern" — same pattern as the listed offender "might bring clarity"; a hedge in place of a statement.</p>
+        <p class="fix"><strong>Fix:</strong> State the fact and let it carry the concern, or cut.</p>
+      </aside>
+      <aside class="card" id="c17" data-ref="v17">
+        <span class="tag">S30</span><span class="tagname">Sentence length</span>
+        <p class="why">This sentence is 31 words (counted) — over the 30-word limit — and chains three metrics into one clause.</p>
+        <p class="fix"><strong>Fix:</strong> One metric per sentence: "NPS fell from [A] to [B]. CSAT fell [X] points."</p>
+      </aside>
+      <aside class="card" id="c18" data-ref="v18">
+        <span class="tag">ADJ</span><span class="tagname">Adjectives → data</span>
+        <p class="why">"Best-in-class, cutting-edge" — two flagged buzzwords that carry no information about the architecture.</p>
+        <p class="fix"><strong>Fix:</strong> Delete; describe what the architecture does that the current one cannot.</p>
+      </aside>
+      <aside class="card" id="c19" data-ref="v19">
+        <span class="tag">JARG</span><span class="tagname">Unexplained jargon</span>
+        <p class="why">Five unexpanded acronyms in one sentence: FE, DSL, OMS, WMS, PSP. None is defined anywhere in the doc.</p>
+        <p class="fix"><strong>Fix:</strong> "front end (FE)… domain-specific language (DSL)… order management system (OMS), warehouse management system (WMS), and payment service provider (PSP)".</p>
+      </aside>
+      <aside class="card" id="c20" data-ref="v20">
+        <span class="tag">ADJ</span><span class="tagname">Adjectives → data</span>
+        <p class="why">"Synergistic" is a buzzword qualification without data — it asserts a benefit the doc never demonstrates.</p>
+        <p class="fix"><strong>Fix:</strong> Delete; if the integration saves work, say what and how much.</p>
+      </aside>
+      <aside class="card" id="c21" data-ref="v21">
+        <span class="tag">WW</span><span class="tagname">Weasel words</span>
+        <p class="why">"Would help the solution" is a listed known offender, and "scale seamlessly" dodges any stated capacity target.</p>
+        <p class="fix"><strong>Fix:</strong> "handles [X] checkouts/min at peak vs [Y] today".</p>
+      </aside>
+      <aside class="card" id="c22" data-ref="v22">
+        <span class="tag">ADJ</span><span class="tagname">Adjectives → data</span>
+        <p class="why">"Much faster" is the whiteboard's own bad example ("We made the performance much faster").</p>
+        <p class="fix"><strong>Fix:</strong> The rulebook's replacement: a measured latency claim, e.g. "reduce server-side p90 latency from [X] ms to [Y] ms".</p>
+      </aside>
+      <aside class="card" id="c23" data-ref="v23">
+        <span class="tag">WW</span><span class="tagname">Weasel words</span>
+        <p class="why">"Significantly better" is the rulebook's literal example of a weasel phrase.</p>
+        <p class="fix"><strong>Fix:</strong> A quantified delta, e.g. "+[X] bps conversion" (rulebook pattern: "+25 basis points").</p>
+      </aside>
+      <aside class="card" id="c24" data-ref="v24">
+        <span class="tag">DATA</span><span class="tagname">Numbers with baselines</span>
+        <p class="why">"Users will love it" is an unfalsifiable claim with no evidence. It would not survive "how do you know?"</p>
+        <p class="fix"><strong>Fix:</strong> Cite usability-test results or commit to a CSAT/NPS target for the new flow.</p>
+      </aside>
+      <aside class="card" id="c25" data-ref="v25">
+        <span class="tag">ADJ</span><span class="tagname">Adjectives → data</span>
+        <p class="why">"Extremely successful" — this is verbatim the rulebook's bad example ("This will make the endeavor extremely successful"). It is also circular: the impact section's first claim is that there will be impact.</p>
+        <p class="fix"><strong>Fix:</strong> The rulebook's replacement pattern: "This will increase [metric] by [X]%."</p>
+      </aside>
+      <aside class="card" id="c26" data-ref="v26">
+        <span class="tag">WW</span><span class="tagname">Weasel words</span>
+        <p class="why">"Should" + "substantially": a double hedge that dodges both a number and a commitment.</p>
+        <p class="fix"><strong>Fix:</strong> "increase [X]%" with a stated assumption, or "I don't know — we will size it by [date]".</p>
+      </aside>
+      <aside class="card" id="c27" data-ref="v27">
+        <span class="tag">DATA</span><span class="tagname">Numbers with baselines</span>
+        <p class="why">Which Q4, against what baseline? The rulebook demands the full pattern: metric, number, baseline, comparison period ("40% in Q4 2011 vs Q4 2010").</p>
+        <p class="fix"><strong>Fix:</strong> "Unit sales increase [X]% in Q4 2026 vs Q4 2025, driven by holiday promotions."</p>
+      </aside>
+      <aside class="card" id="c28" data-ref="v28">
+        <span class="tag">WW</span><span class="tagname">Weasel words</span>
+        <p class="why">"Likely" and "meaningful" are both listed offenders; "engagement uplift" names no metric.</p>
+        <p class="fix"><strong>Fix:</strong> Name the metric and the expected delta, with the assumption stated.</p>
+      </aside>
+      <aside class="card" id="c29" data-ref="v29">
+        <span class="tag">WW</span><span class="tagname">Weasel words</span>
+        <p class="why">"We believe", "could", "potentially" — three stacked hedges on one claim. "We believe" is explicitly listed; it is not evidence.</p>
+        <p class="fix"><strong>Fix:</strong> Delete the sentence; the quantified sales claim (once quantified) already carries the point.</p>
+      </aside>
+      <aside class="card" id="c30" data-ref="v30">
+        <span class="tag">WW</span><span class="tagname">Weasel words</span>
+        <p class="why">Five hedges in one clause: "the team feels" (listed offender), "probably", "most of", "relatively soon", "hopefully". No date, no scope, no commitment survives.</p>
+        <p class="fix"><strong>Fix:</strong> "We will ship [features A, B, C] by [date]" — or the fourth Amazon answer: "I don't know; we will commit a date by [date]."</p>
+      </aside>
+      <aside class="card" id="c31" data-ref="v31">
+        <span class="tag">S30</span><span class="tagname">Sentence length</span>
+        <p class="why">The full Timeline sentence is 65 words (counted) — over twice the limit — hiding the schedule, the assumptions, and the dependency risk in one unbroken breath.</p>
+        <p class="fix"><strong>Fix:</strong> Three sentences: the date, the assumptions, the dependency and its fallback.</p>
+      </aside>
+      <aside class="card" id="c32" data-ref="v32">
+        <span class="tag">CLEAR</span><span class="tagname">Clear syntax</span>
+        <p class="why">"Though it is worth noting that" stacks a second claim onto the sentence and buries the real news — the schedule risk — behind filler with no actor.</p>
+        <p class="fix"><strong>Fix:</strong> New sentence, subject-verb-object: "The schedule depends on the platform team delivering [X]."</p>
+      </aside>
+      <aside class="card" id="c33" data-ref="v33">
+        <span class="tag">WW</span><span class="tagname">Weasel words</span>
+        <p class="why">"May or may not materialize" commits to nothing in both directions, and "tentatively targeting" hedges the date itself. This is a hand-waved risk, not a plan.</p>
+        <p class="fix"><strong>Fix:</strong> Name the dependency, its owner, the need-by date, and the fallback if it slips.</p>
+      </aside>
+      <aside class="card" id="c34" data-ref="v34">
+        <span class="tag">4A</span><span class="tagname">Four answers</span>
+        <p class="why">"We think it mostly should" is none of the four Amazon answers (yes / no / a number / I don't know and will follow up).</p>
+        <p class="fix"><strong>Fix:</strong> "I don't know. We will validate against the top 5 international markets and follow up by [date]."</p>
+      </aside>
+      <aside class="card" id="c35" data-ref="v35">
+        <span class="tag">4A</span><span class="tagname">Four answers</span>
+        <p class="why">"Probably not too much" is not a number. A cost question gets a number or "I don't know (and will follow up)". "Run rate" is also unexplained jargon for non-finance readers.</p>
+        <p class="fix"><strong>Fix:</strong> "$[X] one-time build cost plus $[Y]/month incremental — estimate due [date]."</p>
+      </aside>
+    </div>
+  </div>
+
+  <section class="summary">
+    <h2>Reviewer summary</h2>
+    <p><em>Author's intent:</em> Persuade leadership to approve and staff Project Falcon, a rebuild of the checkout flow (inferred — the document never states its ask explicitly).</p>
+    <p>The ask is not explicit. After six sections the reader still cannot say yes or no to anything: no budget, no headcount, no decision date, no named decision-maker. The closest thing to an ask is "we are proposing Project Falcon," which requests nothing.</p>
+    <p>No claim in the document survives "how do you know?" The doc contains zero measured values — not one number with a baseline. The problem is asserted through hedges ("nearly all customers," "taken a hit," "trending in a direction"), the solution through buzzwords ("best-in-class," "synergistic," "seamlessly"), and the impact through triple-stacked qualifiers ("we believe this could potentially"). The single risk the doc discloses — the platform team dependency — is hand-waved with "may or may not materialize": no owner, no need-by date, no fallback. The two open questions are answered with neither yes, no, a number, nor "I don't know."</p>
+    <p>What is concretely good: the doc names the customer-facing surface (checkout) and picks the right central metric — cart abandonment is measurable and directly monetizable, so the skeleton of a strong case exists. The section structure (Problem / Solution / Impact / Timeline / Open Questions) is the right shape. And the author discloses the platform-team dependency rather than hiding it; it needs quantification, not concealment. The customer does appear in the problem statement (CUST is minimally met), but the customer's problem is never made concrete enough to work backwards from.</p>
+    <h3>Top fixes by impact</h3>
+    <ol class="fixes">
+      <li><strong>State the ask in the first paragraph.</strong> What decision, from whom, by when — e.g. "We request approval for N engineers and $X to rebuild checkout; decision needed by [date]." Everything else in the doc exists to support this sentence, which currently does not exist.</li>
+      <li><strong>Quantify the problem with baselines.</strong> Cart abandonment from [X]% to [Y]% over which quarters; NPS from [A] to [B]; p90 checkout latency vs target. Without these the reader cannot size the problem, so no rational approval is possible.</li>
+      <li><strong>Convert the timeline and open questions into commitments.</strong> A ship date with named scope; the platform dependency with owner, need-by date, and fallback; each open question answered with yes, no, a number, or "I don't know — follow-up by [date]."</li>
+    </ol>
+    <h3>Violations by rule</h3>
+    <table class="counts">
+      <tr><th>Rule</th><th>Meaning</th><th style="text-align:right">Count</th></tr>
+      <tr><td>WW</td><td>Weasel words</td><td class="n">11</td></tr>
+      <tr><td>ADJ</td><td>Adjectives/adverbs instead of data</td><td class="n">7</td></tr>
+      <tr><td>S30</td><td>Sentences ≥ 30 words / wordy filler</td><td class="n">5</td></tr>
+      <tr><td>DATA</td><td>Claims without numbers and baselines</td><td class="n">5</td></tr>
+      <tr><td>JARG</td><td>Unexplained jargon and acronyms</td><td class="n">2</td></tr>
+      <tr><td>4A</td><td>Questions dodged (not one of the four answers)</td><td class="n">2</td></tr>
+      <tr><td>BLUF</td><td>Conclusion/ask not stated up front</td><td class="n">1</td></tr>
+      <tr><td>SW</td><td>Fails the so-what test</td><td class="n">1</td></tr>
+      <tr><td>CLEAR</td><td>Unclear syntax / stacked clauses</td><td class="n">1</td></tr>
+      <tr><td>NARR</td><td>Bullets instead of narrative</td><td class="n">0</td></tr>
+      <tr><td>CUST</td><td>Customer missing from the problem</td><td class="n">0</td></tr>
+    </table>
+  </section>
+</div>
+
+<script>
+// Position each card level with its anchor; push down to resolve overlaps.
+// Pair highlighting + click-to-scroll. No external dependencies.
+(function () {
+  var rail = document.getElementById('rail');
+  var cards = Array.prototype.slice.call(rail.querySelectorAll('.card'));
+
+  function layout() {
+    if (window.innerWidth <= 1080) {
+      cards.forEach(function (c) { c.style.position = ''; c.style.top = ''; });
+      rail.style.height = '';
+      return;
+    }
+    var railTop = rail.getBoundingClientRect().top + window.scrollY;
+    var cursor = 0;
+    cards.forEach(function (c) {
+      var m = document.getElementById(c.dataset.ref);
+      var want = m ? (m.getBoundingClientRect().top + window.scrollY - railTop) : cursor;
+      var top = Math.max(want, cursor);
+      c.style.position = 'absolute';
+      c.style.top = top + 'px';
+      c.style.width = '100%';
+      cursor = top + c.offsetHeight + 8;
+    });
+    rail.style.height = cursor + 'px';
+  }
+
+  function pair(el) {
+    var m, c;
+    if (el.classList.contains('card')) { c = el; m = document.getElementById(el.dataset.ref); }
+    else { m = el; c = document.getElementById(el.dataset.c); }
+    return [m, c];
+  }
+  function setActive(el, on) {
+    pair(el).forEach(function (x) { if (x) x.classList.toggle('active', on); });
+  }
+  document.querySelectorAll('mark.v, .card').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { setActive(el, true); });
+    el.addEventListener('mouseleave', function () { setActive(el, false); });
+    el.addEventListener('click', function () {
+      var other = el.classList.contains('card') ? pair(el)[0] : pair(el)[1];
+      if (other) other.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  window.addEventListener('resize', layout);
+  window.addEventListener('load', layout);
+  layout();
+})();
+</script>
+</body>
+</html>

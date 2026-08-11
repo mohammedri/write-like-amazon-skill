@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!--
+  DETECTION TEMPLATE — Write Like an Amazonian
+  How to fill this template (agent instructions; delete these comments in output):
+  1. Replace every {{PLACEHOLDER}}.
+  2. Document body goes in <article class="doc">. Reproduce the original text
+     faithfully — do not fix it. Wrap each violating span in:
+       <mark class="v" id="v1" data-c="c1">offending text</mark>
+     ids are sequential v1..vN, data-c points to the matching comment card id.
+  3. One comment card per violation inside #rail, in document order:
+       <aside class="card" id="c1" data-ref="v1">
+         <span class="tag">WW</span><span class="tagname">Weasel words</span>
+         <p class="why">Why this violates the rule.</p>
+         <p class="fix"><strong>Fix:</strong> concrete replacement.</p>
+       </aside>
+  4. The number of <mark class="v"> elements MUST equal the number of .card
+     elements and the count shown in {{VIOLATION_COUNT}}. Count them; do not guess.
+  5. Annotation conventions (marks cannot nest):
+     - Overlapping violations: partition the text into adjacent non-overlapping
+       spans, one dominant rule per span; name secondary rules inside the card
+       ("Also violates DATA: …").
+     - S30 (long sentence): anchor the mark on the sentence's opening words or
+       its first unmarked stretch; state the exact word count in the card.
+     - JARG: one card may cover a cluster of nearby unexplained acronyms — list
+       every acronym in that card. The count table counts cards, not acronyms.
+  6. Fill the reviewer summary and the per-rule count table at the bottom.
+     {{DATE}} is YYYY-MM-DD. Deleting this header comment is required and does
+     not count as modifying the template.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon Review — {{DOC_TITLE}}</title>
+<style>
+/* Tufte-css subset (edwardtufte/tufte-css), condensed + comment rail */
+html { font-size: 15px; }
+body {
+  background: #fffff8; color: #111;
+  font-family: et-book, Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  margin: 0; padding: 0 0 6rem;
+  counter-reset: comment;
+}
+.page { max-width: 1360px; margin: 0 auto; padding: 3rem 2rem 0; position: relative; }
+.doc-wrap { display: flex; gap: 3rem; align-items: flex-start; }
+article.doc { width: 55%; min-width: 0; }
+#rail { width: 345px; flex-shrink: 0; position: relative; }
+h1 { font-weight: 400; font-size: 2.4rem; margin: 0 0 .4rem; font-style: normal; }
+h2 { font-weight: 400; font-style: italic; font-size: 1.7rem; margin: 2.1rem 0 1rem; }
+h3 { font-weight: 400; font-style: italic; font-size: 1.3rem; margin: 1.8rem 0 .8rem; }
+p, li { font-size: 1.06rem; line-height: 1.65; }
+.subtitle { font-style: italic; color: #666; font-size: 1.15rem; margin: 0 0 .8rem; }
+.meta { font-size: .85rem; color: #888; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd;
+  padding: .45rem 0; margin: 0 0 2.5rem; }
+/* Highlighted violations — Google-Docs yellow */
+mark.v {
+  background: #fce8a4; padding: .05em 0; cursor: pointer;
+  border-bottom: 2px solid #e2b93c; transition: background .15s;
+}
+mark.v.active, mark.v:hover { background: #fbc934; }
+/* Comment cards */
+.card {
+  background: #fff; border: 1px solid #dadce0; border-radius: 8px;
+  padding: .7rem .85rem .6rem; margin: 0 0 .6rem; font-size: .84rem; line-height: 1.45;
+  box-shadow: 0 1px 3px rgba(60,64,67,.12); cursor: pointer; transition: box-shadow .15s;
+  position: relative;
+}
+.card.active, .card:hover { box-shadow: 0 2px 8px rgba(60,64,67,.3); border-color: #fbc934; }
+.card::before {
+  counter-increment: comment; content: counter(comment);
+  position: absolute; top: .55rem; right: .7rem;
+  font-size: .7rem; color: #999; font-variant-numeric: tabular-nums;
+}
+.tag {
+  display: inline-block; background: #a00000; color: #fffff8;
+  font-family: Gill Sans, "Gill Sans MT", Calibri, sans-serif;
+  font-size: .68rem; letter-spacing: .06em; padding: .1rem .45rem;
+  border-radius: 3px; margin-right: .45rem; vertical-align: middle;
+}
+.tagname {
+  font-family: Gill Sans, "Gill Sans MT", Calibri, sans-serif;
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #777;
+}
+.card .why { margin: .45rem 0 .3rem; }
+.card .fix { margin: 0; color: #333; }
+.card .fix strong { color: #0b6b3a; font-weight: 600; }
+/* Reviewer summary */
+.summary { max-width: 55%; margin-top: 4rem; border-top: 3px double #999; padding-top: 1.6rem; }
+.summary h2 { margin-top: 0; }
+table.counts { border-collapse: collapse; margin: 1.2rem 0; font-size: .95rem; }
+table.counts th, table.counts td { text-align: left; padding: .35rem 1.4rem .35rem 0; border-bottom: 1px solid #ddd; }
+table.counts th { font-style: italic; font-weight: 400; }
+table.counts td.n { font-variant-numeric: tabular-nums; text-align: right; padding-right: 0; }
+ol.fixes li { margin-bottom: .6rem; }
+/* Narrow screens: rail becomes in-flow list */
+@media (max-width: 1080px) {
+  .doc-wrap { display: block; }
+  article.doc, .summary { width: auto; max-width: 620px; }
+  #rail { width: auto; max-width: 620px; margin-top: 2.5rem; }
+  #rail .card { position: static !important; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>{{DOC_TITLE}}</h1>
+  <p class="subtitle">Reviewed against Amazon writing principles · {{VIOLATION_COUNT}} comments</p>
+  <p class="meta">Detection &amp; Template mode · source: {{SOURCE_FILE}} · reviewed {{DATE}}</p>
+
+  <div class="doc-wrap">
+    <article class="doc">
+      {{DOCUMENT_BODY_WITH_MARKS}}
+    </article>
+    <div id="rail">
+      {{COMMENT_CARDS}}
+    </div>
+  </div>
+
+  <section class="summary">
+    <h2>Reviewer summary</h2>
+    <p><em>Author's intent:</em> {{INTENT_ONE_SENTENCE}}</p>
+    {{SUMMARY_PARAGRAPHS — where the arguments fall short, what is concretely good, written as a skilled Amazon reviewer}}
+    <h3>Top fixes by impact</h3>
+    <ol class="fixes">
+      {{TOP_3_FIXES_AS_LI}}
+    </ol>
+    <h3>Violations by rule</h3>
+    <table class="counts">
+      <tr><th>Rule</th><th>Meaning</th><th style="text-align:right">Count</th></tr>
+      {{RULE_COUNT_ROWS e.g. <tr><td>WW</td><td>Weasel words</td><td class="n">7</td></tr>}}
+    </table>
+  </section>
+</div>
+
+<script>
+// Position each card level with its anchor; push down to resolve overlaps.
+// Pair highlighting + click-to-scroll. No external dependencies.
+(function () {
+  var rail = document.getElementById('rail');
+  var cards = Array.prototype.slice.call(rail.querySelectorAll('.card'));
+
+  function layout() {
+    if (window.innerWidth <= 1080) {
+      cards.forEach(function (c) { c.style.position = ''; c.style.top = ''; });
+      rail.style.height = '';
+      return;
+    }
+    var railTop = rail.getBoundingClientRect().top + window.scrollY;
+    var cursor = 0;
+    cards.forEach(function (c) {
+      var m = document.getElementById(c.dataset.ref);
+      var want = m ? (m.getBoundingClientRect().top + window.scrollY - railTop) : cursor;
+      var top = Math.max(want, cursor);
+      c.style.position = 'absolute';
+      c.style.top = top + 'px';
+      c.style.width = '100%';
+      cursor = top + c.offsetHeight + 8;
+    });
+    rail.style.height = cursor + 'px';
+  }
+
+  function pair(el) {
+    var m, c;
+    if (el.classList.contains('card')) { c = el; m = document.getElementById(el.dataset.ref); }
+    else { m = el; c = document.getElementById(el.dataset.c); }
+    return [m, c];
+  }
+  function setActive(el, on) {
+    pair(el).forEach(function (x) { if (x) x.classList.toggle('active', on); });
+  }
+  document.querySelectorAll('mark.v, .card').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { setActive(el, true); });
+    el.addEventListener('mouseleave', function () { setActive(el, false); });
+    el.addEventListener('click', function () {
+      var other = el.classList.contains('card') ? pair(el)[0] : pair(el)[1];
+      if (other) other.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  window.addEventListener('resize', layout);
+  window.addEventListener('load', layout);
+  layout();
+})();
+</script>
+</body>
+</html>
